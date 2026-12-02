@@ -7,6 +7,7 @@ The parts live once in _tools/partials/. On each page they sit between markers:
   <!-- shared:footer lang=en updated=2026-09-26 -->      ...  <!-- /shared:footer -->
   <!-- shared:navcss -->  ...  <!-- /shared:navcss -->
   <!-- shared:navjs -->   ...  <!-- /shared:navjs -->
+  <!-- shared:consent -->  ...  <!-- /shared:consent -->   (top of <head>: cookie banner + Google Analytics, loaded only after consent)
 
 The marker line is the page's settings: menu language, the active menu item,
 where the language link (Русский / English) leads, and the page's own
@@ -15,7 +16,7 @@ where the language link (Русский / English) leads, and the page's own
     python3 _tools/sync_shared.py          # rewrite pages
     python3 _tools/sync_shared.py --check  # report pages that are out of sync
 
-A new page only needs the four marker pairs (empty inside); the script fills them.
+A new page only needs the five marker pairs (empty inside); the script fills them.
 Pages without markers are migrated once: the existing blocks are found and wrapped.
 """
 import re, sys, glob, datetime
@@ -31,6 +32,8 @@ UK_MON = ['', 'січня', 'лютого', 'березня', 'квітня', '�
 NAV_RE = r'<div class="navbar">.*?\n</div>\n'
 FOOT_RE = r'<div class="footer-divider">.*?\n  </div>\n'
 CSS_RE = r'<style>\s*/\* mobile hamburger nav \*/.*?</style>\n?'
+GA_RE = (r'(?:<!-- Google tag \(gtag\.js\) -->\n  )?<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-D5K3GDSNQ0"></script>\n'
+         r'  <script>.*?</script>\n')
 JS_RE = r"<script>\s*\(function \(\) \{\s*var t = document.querySelector\('\.nav-toggle'\).*?</script>\n?"
 
 
@@ -108,6 +111,9 @@ def migrate(s, f):
 
 
 def sync(s):
+    # one-time: the plain Google tag snippet becomes the consent block (pages without GA are left alone)
+    if '<!-- shared:consent' not in s:
+        s = re.sub(GA_RE, '<!-- shared:consent -->\n<!-- /shared:consent -->\n', s, count=1, flags=re.S)
     def sub(name, render):
         nonlocal s
         m = block(name, None, s)
@@ -122,6 +128,8 @@ def sync(s):
     sub('footer', render_footer)
     sub('navcss', lambda a: part('nav-mobile-css.html'))
     sub('navjs', lambda a: part('nav-toggle-js.html'))
+    if '<!-- shared:consent' in s:
+        sub('consent', lambda a: part('consent.html'))
     return s
 
 

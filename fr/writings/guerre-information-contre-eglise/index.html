@@ -1,14 +1,166 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D5K3GDSNQ0"></script>
+  <!-- shared:consent -->
+  <!-- Cookie consent: Google Analytics and the Substack form load only after "Accept". Source: _tools/partials/consent.html -->
+  <style>
+    #cc-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 720px; margin: 0 auto; z-index: 2147483000; background: #F5EFE7; color: #2C2C2C; border: 1px solid #D9CDBB; border-radius: 10px; box-shadow: 0 6px 28px rgba(44,44,44,0.2); padding: 16px 18px; font: 400 14px/1.55 'Lato', sans-serif; }
+    #cc-banner[hidden], #cc-banner [hidden] { display: none; }
+    #cc-banner p { margin: 0 0 12px; }
+    #cc-banner .cc-details { font-size: 13px; color: #3A3A3A; }
+    .cc-link { background: none; border: 0; padding: 0; font: inherit; color: #8B0000; text-decoration: underline; cursor: pointer; }
+    .cc-actions { display: flex; gap: 10px; }
+    .cc-btn { flex: 1 1 0; min-height: 44px; padding: 0 18px; background: #8B0000; border: 2px solid #8B0000; border-radius: 6px; color: #fff; font: 700 14px 'Lato', sans-serif; cursor: pointer; }
+    .cc-btn:hover { background: #6E0000; border-color: #6E0000; }
+    .cc-btn:focus-visible, .cc-link:focus-visible { outline: 3px solid #2C2C2C; outline-offset: 2px; }
+    .cc-embed { font-size: 14px; line-height: 1.55; color: #3A3A3A; }
+    .cc-embed p { margin: 0 0 10px; }
+    .cc-embed .cc-btn { flex: none; min-height: 40px; }
+    .cc-embed a { margin-left: 14px; color: #8B0000; text-decoration: underline; }
+    @media (max-width: 480px) { #cc-banner { left: 10px; right: 10px; bottom: 10px; padding: 14px; } }
+  </style>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-D5K3GDSNQ0');
+    (function () {
+      var GA = 'G-D5K3GDSNQ0', KEY = 'chapnin_consent', DAYS = 180;
+      var TX = {
+        en: {
+          label: 'Cookies',
+          text: 'This site uses Google Analytics to see which pages are read, and a Substack form for newsletter signup. Both set cookies, and only if you accept.',
+          details: 'Google Analytics counts page views and clicks on key links, such as the book buttons. It sets the cookies _ga and _ga_D5K3GDSNQ0. The Substack form is loaded from Substack and may set its own cookies. If you decline, neither is loaded, and the form is replaced by a link to Substack. You can change your choice at any time with “Cookie settings” at the bottom of the page.',
+          more: 'Details', less: 'Hide details', no: 'Reject', yes: 'Accept',
+          embed: 'The signup form comes from Substack, which may set cookies.', show: 'Show the form', sub: 'Subscribe on Substack →'
+        },
+        ru: {
+          label: 'Cookie',
+          text: 'Сайт использует Google Analytics, чтобы понимать, какие страницы читают, и форму подписки Substack. Оба сервиса ставят cookie, но только если вы согласитесь.',
+          details: 'Google Analytics считает просмотры страниц и клики по ключевым ссылкам, например по кнопкам книги. Он ставит cookie _ga и _ga_D5K3GDSNQ0. Форма Substack загружается с серверов Substack и может ставить свои cookie. Если вы откажетесь, не загрузится ни то ни другое, а вместо формы появится ссылка на Substack. Выбор можно изменить в любой момент через ссылку «Настройки cookie» внизу страницы.',
+          more: 'Подробнее', less: 'Скрыть', no: 'Отклонить', yes: 'Принять',
+          embed: 'Форма подписки загружается с Substack, который может ставить cookie.', show: 'Показать форму', sub: 'Подписаться на Substack →'
+        },
+        uk: {
+          label: 'Cookie',
+          text: 'Цей сайт використовує Google Analytics, щоб розуміти, які сторінки читають, і форму підписки Substack. Обидва сервіси встановлюють cookie, але лише за вашої згоди.',
+          details: 'Google Analytics рахує перегляди сторінок і кліки за ключовими посиланнями, наприклад кнопками книжки. Він встановлює cookie _ga та _ga_D5K3GDSNQ0. Форма Substack завантажується з серверів Substack і може встановлювати власні cookie. Якщо ви відмовитеся, не завантажиться ні те, ні інше, а замість форми з’явиться посилання на Substack. Свій вибір можна змінити будь-коли через «Налаштування cookie» внизу сторінки.',
+          more: 'Докладніше', less: 'Сховати', no: 'Відхилити', yes: 'Прийняти',
+          embed: 'Форма підписки завантажується з Substack, який може встановлювати cookie.', show: 'Показати форму', sub: 'Підписатися на Substack →'
+        }
+      };
+      var t = TX[(document.documentElement.lang || 'en').slice(0, 2)] || TX.en;
+      var on = false, loaded = false, banner = null, opener = null;
+
+      window.dataLayer = window.dataLayer || [];
+      function dl() { dataLayer.push(arguments); }
+      // Pages call gtag('event', ...) from onclick handlers; until consent it does nothing.
+      window.gtag = function () { if (on) dl.apply(null, arguments); };
+      dl('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+
+      function read() {
+        try {
+          var v = JSON.parse(localStorage.getItem(KEY));
+          if (v && v.t && Date.now() - v.t < DAYS * 864e5) return v.a === true;
+        } catch (e) {}
+        return null;
+      }
+      function write(a) { try { localStorage.setItem(KEY, JSON.stringify({ a: a, t: Date.now() })); } catch (e) {} }
+
+      function wipe() {
+        var names = document.cookie.split(';').map(function (c) { return c.split('=')[0].replace(/^\s+/, ''); })
+          .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0; });
+        var h = location.hostname.split('.'), doms = [''];
+        for (var i = 0; i < h.length - 1; i++) doms.push('.' + h.slice(i).join('.'));
+        names.forEach(function (n) {
+          doms.forEach(function (d) {
+            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+          });
+        });
+      }
+
+      // ---- embedded Substack form ----
+      function holder(f) { return f.parentNode.querySelector('.cc-embed'); }
+      function loadEmbed(f) {
+        var p = holder(f); if (p) p.parentNode.removeChild(p);
+        f.style.display = '';
+        if (f.getAttribute('src') !== f.getAttribute('data-src')) f.setAttribute('src', f.getAttribute('data-src'));
+      }
+      function placeholder(f) {
+        if (holder(f)) return;
+        var d = document.createElement('div'); d.className = 'cc-embed';
+        var p = document.createElement('p'); p.textContent = t.embed;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'cc-btn'; b.textContent = t.show;
+        b.onclick = function () { loadEmbed(f); };   // one explicit click loads the form for this visit only
+        var a = document.createElement('a'); a.href = 'https://sobornost.substack.com/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t.sub;
+        d.appendChild(p); d.appendChild(b); d.appendChild(a);
+        f.style.display = 'none'; f.parentNode.insertBefore(d, f);
+      }
+      // Called by each page's scroll observer when the form comes into view.
+      window.ccEmbed = function (f) { if (on) loadEmbed(f); else placeholder(f); };
+      function embeds(allow) {
+        var fs = document.querySelectorAll('iframe[data-src]');
+        for (var i = 0; i < fs.length; i++) {
+          if (allow) { if (holder(fs[i])) loadEmbed(fs[i]); }
+          else if (fs[i].getAttribute('src')) { fs[i].setAttribute('src', 'about:blank'); placeholder(fs[i]); }
+        }
+      }
+
+      function apply(a) {
+        if (a) {
+          on = true; window['ga-disable-' + GA] = false;
+          dl('consent', 'update', { analytics_storage: 'granted' });
+          if (!loaded) {
+            loaded = true;
+            var s = document.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+            document.head.appendChild(s);
+            dl('js', new Date()); dl('config', GA);
+          }
+          embeds(true);
+        } else {
+          if (on) dl('consent', 'update', { analytics_storage: 'denied' });
+          on = false; window['ga-disable-' + GA] = true; wipe(); embeds(false);
+        }
+      }
+
+      // ---- banner ----
+      function build() {
+        banner = document.createElement('div');
+        banner.id = 'cc-banner'; banner.setAttribute('role', 'region'); banner.setAttribute('aria-label', t.label); banner.hidden = true;
+        banner.innerHTML =
+          '<p class="cc-text">' + t.text + ' <button type="button" class="cc-link" aria-expanded="false" aria-controls="cc-details">' + t.more + '</button></p>' +
+          '<p class="cc-details" id="cc-details" hidden>' + t.details + '</p>' +
+          '<div class="cc-actions"><button type="button" class="cc-btn" data-a="0">' + t.no + '</button><button type="button" class="cc-btn" data-a="1">' + t.yes + '</button></div>';
+        banner.addEventListener('click', function (e) {
+          var b = e.target.closest ? e.target.closest('button') : null;
+          if (!b) return;
+          if (b.hasAttribute('data-a')) {
+            var a = b.getAttribute('data-a') === '1';
+            write(a); apply(a); hide();
+          } else {
+            var d = banner.querySelector('.cc-details'), open = d.hidden;
+            d.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? t.less : t.more;
+          }
+        });
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+      function show(from) {
+        if (!banner) build();
+        opener = from || null; banner.hidden = false;
+        var first = banner.querySelector('.cc-btn'); if (from && first) first.focus();
+      }
+      function hide() { banner.hidden = true; if (opener) { opener.focus(); opener = null; } }
+
+      var saved = read();
+      apply(saved === true);                      // no stored choice counts as "no": old _ga cookies are cleared too
+      function ready() {
+        if (saved === null) show();
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest ? e.target.closest('[data-cookie-settings]') : null;
+          if (a) { e.preventDefault(); show(a); }
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+    })();
   </script>
+<!-- /shared:consent -->
   <meta name="robots" content="index, follow">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -269,6 +421,7 @@
         <li><a href="https://www.facebook.com/chapnin" target="_blank" hreflang="ru">Facebook <span class="footer-lang" aria-label="in Russian">RU</span></a></li>
         <li><a href="https://www.linkedin.com/in/vsadnik/" target="_blank">LinkedIn</a></li>
         <li><a href="/feed.xml" type="application/rss+xml" title="RSS"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>RSS</a></li>
+        <li><a href="#" data-cookie-settings>Cookie settings</a></li>
       </ul>
       <div class="footer-copyright">© 2026 Sergei Chapnin<br><span style="font-size:12px;opacity:0.7;">Last updated: November 17, 2026</span></div>
     </div>
