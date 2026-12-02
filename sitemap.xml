@@ -648,4 +648,34 @@
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://chapnin.org/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chapnin.org/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chapnin.org/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chapnin.org/uk/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chapnin.org/privacy/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://chapnin.org/ru/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chapnin.org/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chapnin.org/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chapnin.org/uk/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chapnin.org/privacy/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://chapnin.org/uk/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chapnin.org/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://chapnin.org/ru/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://chapnin.org/uk/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chapnin.org/privacy/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
