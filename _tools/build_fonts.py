@@ -2,10 +2,11 @@
 """Build the self-hosted web fonts in /fonts/ (replaces Google Fonts).
 
 Sources: github.com/google/fonts (SIL Open Font License). Each family is cut into the same
-unicode-range slices Google serves (latin, latin-ext, cyrillic, cyrillic-ext; Lato has no Cyrillic),
-so a page downloads only the slices its text needs. Run from the repo root:
+unicode-range slices Google serves (latin, latin-ext, cyrillic, cyrillic-ext),
+so a page downloads only the slices its text needs. Lato 2.015 (the file in google/fonts) has its own Cyrillic,
+which Google's CSS never served; we use it, so Russian and Ukrainian text matches the Latin. Run from the repo root:
 
-    python3 _tools/build_fonts.py
+    python3 _tools/build_fonts.py            # builds only missing files; add --force to rebuild all
 
 Needs: fonttools, brotli (pip install fonttools brotli). Output files are lowercase.
 It also writes _tools/partials/fonts.html (the @font-face rules); sync_shared.py puts that block
@@ -31,8 +32,8 @@ RANGES = {
 FACES = [
     ('playfairdisplay/PlayfairDisplay[wght].ttf', 'playfair-display-roman', (600, 700), ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']),
     ('playfairdisplay/PlayfairDisplay-Italic[wght].ttf', 'playfair-display-italic', (400, 700), ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']),
-    ('lato/Lato-Regular.ttf', 'lato-400', None, ['latin', 'latin-ext']),
-    ('lato/Lato-Bold.ttf', 'lato-700', None, ['latin', 'latin-ext']),
+    ('lato/Lato-Regular.ttf', 'lato-400', None, ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']),
+    ('lato/Lato-Bold.ttf', 'lato-700', None, ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']),
 ]
 LICENSES = [('playfairdisplay/OFL.txt', 'playfair-display-ofl.txt'), ('lato/OFL.txt', 'lato-ofl.txt')]
 
@@ -59,8 +60,8 @@ def codepoints(spec):
 CSS_FACES = [
     ('Playfair Display', 'normal', '600 700', 'playfair-display-roman', ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']),
     ('Playfair Display', 'italic', '400 700', 'playfair-display-italic', ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']),
-    ('Lato', 'normal', '400', 'lato-400', ['latin', 'latin-ext']),
-    ('Lato', 'normal', '700', 'lato-700', ['latin', 'latin-ext']),
+    ('Lato', 'normal', '400', 'lato-400', ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']),
+    ('Lato', 'normal', '700', 'lato-700', ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']),
 ]
 ORDER = ['cyrillic-ext', 'cyrillic', 'latin-ext', 'latin']       # latin last, as Google orders it
 
@@ -81,6 +82,9 @@ def main():
     for src, stem, wght, slices in FACES:
         path = fetch(src)
         for sl in slices:
+            dst = f'{OUT}{stem}-{sl}.woff2'
+            if os.path.exists(dst) and '--force' not in sys.argv:
+                continue                                   # keep committed files byte-identical; --force rebuilds
             font = TTFont(path)
             if wght and 'fvar' in font:
                 font = instancer.instantiateVariableFont(font, {'wght': wght})
@@ -95,7 +99,6 @@ def main():
             sub = subset.Subsetter(opts)
             sub.populate(unicodes=codepoints(RANGES[sl]))
             sub.subset(font)
-            dst = f'{OUT}{stem}-{sl}.woff2'
             font.flavor = 'woff2'
             font.save(dst)
             print(f'{dst}: {os.path.getsize(dst):,} bytes, {len(font.getGlyphOrder())} glyphs')

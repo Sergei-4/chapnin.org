@@ -114,7 +114,7 @@ def migrate(s, f):
 FONT_OLD = [r'^[ \t]*<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\n',
             r'^[ \t]*<noscript><link[^>]*fonts\.googleapis\.com[^>]*></noscript>\n']
 PRELOAD = {
-    'cyr': ['playfair-display-roman-cyrillic'],
+    'cyr': ['playfair-display-roman-cyrillic', 'lato-400-cyrillic'],
     'lat': ['playfair-display-roman-latin', 'lato-400-latin'],
 }
 
