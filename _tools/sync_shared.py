@@ -8,6 +8,7 @@ The parts live once in _tools/partials/. On each page they sit between markers:
   <!-- shared:navcss -->  ...  <!-- /shared:navcss -->
   <!-- shared:navjs -->   ...  <!-- /shared:navjs -->
   <!-- shared:consent -->  ...  <!-- /shared:consent -->   (top of <head>: cookie banner + Google Analytics, loaded only after consent)
+  <!-- shared:fonts -->    ...  <!-- /shared:fonts -->     (head, after consent: self-hosted @font-face rules; built by _tools/build_fonts.py)
 
 The marker line is the page's settings: menu language, the active menu item,
 where the language link (Русский / English) leads, and the page's own
@@ -16,7 +17,7 @@ where the language link (Русский / English) leads, and the page's own
     python3 _tools/sync_shared.py          # rewrite pages
     python3 _tools/sync_shared.py --check  # report pages that are out of sync
 
-A new page only needs the five marker pairs (empty inside); the script fills them.
+A new page only needs the six marker pairs (empty inside); the script fills them.
 Pages without markers are migrated once: the existing blocks are found and wrapped.
 """
 import re, sys, glob, datetime
@@ -110,10 +111,30 @@ def migrate(s, f):
     return s
 
 
+FONT_OLD = [r'^[ \t]*<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\n',
+            r'^[ \t]*<noscript><link[^>]*fonts\.googleapis\.com[^>]*></noscript>\n']
+PRELOAD = {
+    'cyr': ['playfair-display-roman-cyrillic'],
+    'lat': ['playfair-display-roman-latin', 'lato-400-latin'],
+}
+
+
+def render_fonts(s):
+    lang = re.search(r'<html lang="(\w+)"', s)
+    key = 'cyr' if lang and lang.group(1) in ('ru', 'uk') else 'lat'
+    pre = ''.join('  <link rel="preload" href="/fonts/%s.woff2" as="font" type="font/woff2" crossorigin>\n' % n for n in PRELOAD[key])
+    return part('fonts.html').replace('{preload}', pre)
+
+
 def sync(s):
     # one-time: the plain Google tag snippet becomes the consent block (pages without GA are left alone)
     if '<!-- shared:consent' not in s:
         s = re.sub(GA_RE, '<!-- shared:consent -->\n<!-- /shared:consent -->\n', s, count=1, flags=re.S)
+    # one-time: Google Fonts tags are removed, the self-hosted block goes in right after the consent block
+    if '<!-- shared:fonts' not in s and '<!-- /shared:consent -->' in s:
+        for rx in FONT_OLD:
+            s = re.sub(rx, '', s, flags=re.M)
+        s = s.replace('<!-- /shared:consent -->\n', '<!-- /shared:consent -->\n<!-- shared:fonts -->\n<!-- /shared:fonts -->\n', 1)
     def sub(name, render):
         nonlocal s
         m = block(name, None, s)
@@ -130,6 +151,8 @@ def sync(s):
     sub('navjs', lambda a: part('nav-toggle-js.html'))
     if '<!-- shared:consent' in s:
         sub('consent', lambda a: part('consent.html'))
+    if '<!-- shared:fonts' in s:
+        sub('fonts', lambda a: render_fonts(s))
     return s
 
 
