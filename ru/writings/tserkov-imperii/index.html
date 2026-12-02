@@ -440,6 +440,14 @@
   </div>
 
   <!-- shared:footer lang=ru updated=2026-11-17 -->
+<style>
+    .footer-content { display: block; }
+    .footer-legal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.3rem; margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid #E6DDD2; font-size: 12.5px; color: #735E44; }
+    .footer-legal .footer-copyright, .footer-legal a { font-size: 12.5px; color: #735E44; text-align: left; text-decoration: none; }
+    .footer-legal a:hover { color: #8B0000; text-decoration: underline; }
+    .footer-legal .footer-updated { margin-left: auto; opacity: 0.7; }
+    @media (max-width: 800px) { .footer-legal .footer-updated { margin-left: 0; flex-basis: 100%; } }
+  </style>
 <div class="footer-divider">
     <div class="footer-content">
       <ul class="footer-links">
@@ -448,9 +456,13 @@
         <li><a href="https://sobornost.substack.com/" target="_blank" hreflang="en">Substack <span class="footer-lang" aria-label="in English">EN</span></a></li>
         <li><a href="https://www.linkedin.com/in/vsadnik/" target="_blank">LinkedIn</a></li>
         <li><a href="/feed.xml" type="application/rss+xml" title="RSS"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>RSS</a></li>
-        <li><a href="/ru/privacy/">Конфиденциальность</a></li>
       </ul>
-      <div class="footer-copyright">© 2026 Сергей Чапнин<br><span style="font-size:12px;opacity:0.7;">Обновлено: 17 ноября 2026</span></div>
+      <div class="footer-legal">
+        <span class="footer-copyright">© 2026 Сергей Чапнин</span>
+        <a href="/ru/privacy/">Конфиденциальность</a>
+        <a href="#" data-cookie-settings>Настройки cookie</a>
+        <span class="footer-updated">Обновлено: 17 ноября 2026</span>
+      </div>
     </div>
   </div>
   <!-- /shared:footer -->
