@@ -295,6 +295,11 @@
     .contact-section textarea { min-height: 140px; resize: vertical; }
     .contact-section button { background: #8B0000; color: white; padding: 0.8rem 2rem; border: none; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.3px; }
     .contact-section button:hover { background: #600000; }
+    .contact-section select { display: block; padding: 0.8rem; width: 100%; margin-bottom: 1rem; border: 1px solid #D9CFC5; font-family: 'Lato', sans-serif; font-size: 14px; background: #fff; color: #2C2C2C; }
+    .form-err { display: none; font-size: 14px; color: #8B0000; margin-top: 0.6rem; }
+    .form-err.show { display: block; }
+    .form-thanks { display: none; font-size: 15px; line-height: 1.8; color: #2C2C2C; border-left: 3px solid #66662E; padding: 0.6rem 1rem; background: #FBF7F1; max-width: 500px; }
+    .form-thanks.show { display: block; }
   
     /* logo mark — Ч (Playfair Italic Bold), name left untouched */
     .nav-logo { display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -598,11 +603,39 @@
   <div class="contact-section" id="contact">
     <h2>Get in Touch</h2>
     <p>For lectures, exhibitions, calendars, catalogs, or publications — write to me directly and I will respond.</p>
-    <form action="https://formspree.io/f/mjyvbldv" method="POST">
+    <form id="inq-form" action="https://formspree.io/f/mjyvbldv" method="POST">
+      <input type="hidden" name="_subject" value="Inquiry — chapnin.org/collaborate/">
+      <select name="topic" id="inq-topic" aria-label="What is this about?">
+        <option value="Speaking invitation">Speaking invitation</option>
+        <option value="Exhibition">Exhibition</option>
+        <option value="Publication or interview">Publication or interview</option>
+        <option value="Something else">Something else</option>
+      </select>
+      <input type="text" name="name" placeholder="Your name" autocomplete="name">
       <input type="email" name="email" placeholder="Your email" required>
+      <input type="text" name="organization" placeholder="Organization or event" autocomplete="organization">
+      <div id="inq-speaking">
+        <input type="text" name="date" placeholder="Date, or the approximate period">
+        <select name="format" aria-label="Format">
+          <option value="">Format (optional)</option>
+          <option>Keynote</option><option>Lecture</option><option>Panel</option><option>Seminar</option><option>Public interview</option><option>Webinar</option><option>Not decided yet</option>
+        </select>
+        <select name="attendance" aria-label="In person or online">
+          <option value="">In person or online (optional)</option>
+          <option>In person</option><option>Online</option><option>Either</option>
+        </select>
+        <select name="language" aria-label="Language">
+          <option value="">Language (optional)</option>
+          <option>English</option><option>Russian</option><option>Either</option>
+        </select>
+        <input type="text" name="audience" placeholder="Audience and approximate size">
+        <input type="text" name="reply_by" placeholder="Please reply by (date)">
+      </div>
       <textarea name="message" placeholder="Tell me what you have in mind" required></textarea>
       <button type="submit">Send</button>
+      <p class="form-err" id="inq-err">Something went wrong. Please try again in a few minutes.</p>
     </form>
+    <p class="form-thanks" id="inq-thanks">Thank you. I have your message and will write back as soon as I can.</p>
   </div>
 
   <!-- shared:footer lang=en updated=2026-12-06 -->
@@ -648,5 +681,32 @@
   })();
 </script>
 <!-- /shared:navjs -->
+<script>
+  (function () {
+    var f = document.getElementById('inq-form');
+    if (!f) return;
+    var topic = document.getElementById('inq-topic'), box = document.getElementById('inq-speaking');
+    function sync() {
+      var on = topic.value === 'Speaking invitation';
+      box.style.display = on ? '' : 'none';
+      Array.prototype.forEach.call(box.querySelectorAll('input,select'), function (el) { el.disabled = !on; });
+    }
+    topic.addEventListener('change', sync); sync();
+    if (!window.fetch) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('inq-err');
+      err.classList.remove('show');
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('bad');
+          f.style.display = 'none';
+          document.getElementById('inq-thanks').classList.add('show');
+          if (window.gtag) gtag('event', 'contact_request', { topic: topic.value, page: 'collaborate' });
+        })
+        .catch(function () { err.classList.add('show'); });
+    });
+  })();
+</script>
 </body>
 </html>

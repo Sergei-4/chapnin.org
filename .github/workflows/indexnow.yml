@@ -1,0 +1,29 @@
+name: IndexNow
+
+# After every push to main, tell search engines which pages changed.
+# Reads the repository only; it never commits anything.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for GitHub Pages to publish the new version
+        run: sleep 180
+      - name: Submit changed URLs to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: python3 _tools/indexnow_ping.py "$BEFORE" "$AFTER"
