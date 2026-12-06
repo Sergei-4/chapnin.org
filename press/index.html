@@ -329,6 +329,22 @@
     .press-cta p { margin:0 0 .9rem; font-size:15px; color:#2C2C2C; }
     .press-btn { display:inline-block; background:#8B0000; color:#fff; padding:.8rem 1.5rem; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; text-decoration:none; border-radius:4px; }
     .press-btn:hover { background:#600000; }
+    /* Press photographs */
+    .ph-terms { font-size:14px; line-height:1.6; color:#3A3A3A; max-width:74ch; margin:0 0 1.4rem; }
+    .ph-terms a { color:#8B0000; font-weight:600; }
+    .ph-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; align-items:start; }
+    .ph-card { margin:0; }
+    .ph-card img { display:block; width:100%; height:auto; border-radius:3px; background:#EDE4D6; }
+    .ph-card figcaption { padding-top:.7rem; font-size:13px; line-height:1.5; color:#3A3A3A; }
+    .ph-cap { display:block; font-family:'Playfair Display',serif; font-size:15px; color:#2C2C2C; }
+    .ph-credit { display:block; color:#735E44; font-size:12.5px; font-weight:400; margin-bottom:.45rem; }
+    .ph-row { padding:.25rem 0; border-top:1px solid #EFE7DB; }
+    .ph-t { display:inline-block; min-width:6.3rem; font-size:11px; letter-spacing:.5px; text-transform:uppercase; color:#8B0000; font-weight:700; }
+    .ph-row a { color:#2C2C2C; text-decoration:none; border-bottom:1px solid #D4A574; }
+    .ph-row a:hover { color:#8B0000; border-color:#8B0000; }
+    .ph-m { color:#735E44; font-size:12px; }
+    .ph-sep { color:#B9A88F; }
+    @media (max-width:760px) { .ph-grid { grid-template-columns:1fr; } .ph-card { max-width:420px; } }
   </style>
   <script type="application/ld+json">
   {
@@ -337,7 +353,7 @@
     "@id": "https://chapnin.org/#person",
     "name": "Sergei Chapnin",
     "url": "https://chapnin.org",
-    "image": "https://chapnin.org/images/portrait.jpg",
+    "image": "https://chapnin.org/images/press/chapnin-portrait-01-color-web.jpg",
     "description": "Religious scholar, journalist, and editor analyzing the Russian Orthodox Church",
     "jobTitle": "Director of Communications",
     "affiliation": {
@@ -361,6 +377,70 @@
       "https://x.com/sergeichapnin"
     ]
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://chapnin.org/images/press/chapnin-portrait-01-color-full.jpg",
+      "thumbnailUrl": "https://chapnin.org/images/press/chapnin-portrait-01-color-web.jpg",
+      "width": 2667,
+      "height": 4000,
+      "caption": "Sergei Chapnin in a dark jacket and bow tie against a dark background",
+      "creator": {
+        "@type": "Person",
+        "name": "Alex Dani"
+      },
+      "creditText": "Photo: Alex Dani",
+      "copyrightNotice": "© Alex Dani",
+      "license": "https://chapnin.org/press/#photos",
+      "acquireLicensePage": "https://chapnin.org/press/#photos",
+      "about": {
+        "@id": "https://chapnin.org/#person"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://chapnin.org/images/press/chapnin-portrait-02-color-full.jpg",
+      "thumbnailUrl": "https://chapnin.org/images/press/chapnin-portrait-02-color-web.jpg",
+      "width": 2667,
+      "height": 4000,
+      "caption": "Sergei Chapnin in a dark jacket and open-collar shirt against a stone wall",
+      "creator": {
+        "@type": "Person",
+        "name": "Alex Dani"
+      },
+      "creditText": "Photo: Alex Dani",
+      "copyrightNotice": "© Alex Dani",
+      "license": "https://chapnin.org/press/#photos",
+      "acquireLicensePage": "https://chapnin.org/press/#photos",
+      "about": {
+        "@id": "https://chapnin.org/#person"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://chapnin.org/images/press/chapnin-portrait-03-color-full.jpg",
+      "thumbnailUrl": "https://chapnin.org/images/press/chapnin-portrait-03-color-web.jpg",
+      "width": 4000,
+      "height": 2667,
+      "caption": "Sergei Chapnin standing in a doorway, his reflection beside him",
+      "creator": {
+        "@type": "Person",
+        "name": "Alex Dani"
+      },
+      "creditText": "Photo: Alex Dani",
+      "copyrightNotice": "© Alex Dani",
+      "license": "https://chapnin.org/press/#photos",
+      "acquireLicensePage": "https://chapnin.org/press/#photos",
+      "about": {
+        "@id": "https://chapnin.org/#person"
+      }
+    }
+  ]
+}
   </script>
   <script type="application/ld+json">
 {
@@ -467,7 +547,7 @@
     <div><span class="k">Video</span> <a href="/media/">Recorded talks, interviews, and broadcasts &rarr;</a></div>
     <div><span class="k">Languages</span> English, Russian</div>
     <div><span class="k">Based</span> New York / Long Island</div>
-    <div><span class="k">Contact</span> <a href="/#contact">Send a media inquiry &rarr;</a> &nbsp;(interviews, commentary, photographs and bios on request)</div>
+    <div><span class="k">Contact</span> <a href="/#contact">Send a media inquiry &rarr;</a> &nbsp;(interviews, commentary, bios on request) &nbsp;&middot;&nbsp; <a href="#photos">Photographs &darr;</a></div>
   </div>
 
 <!-- BOOK-TEASER lang=en loc=press (generated by _tools/build_book_teaser.py) -->
@@ -498,7 +578,33 @@
     <p>From the 1990s through the early 2000s, Chapnin covered Russian religious life for <em>Kommersant</em> and <em>Nezavisimaya Gazeta</em>. In 2001, at the invitation of Patriarch Alexei II, he joined the Moscow Patriarchate, where he served as Executive Editor of <em>The Church Herald</em>, Executive Editor of <em>The Journal of the Moscow Patriarchate</em>, and Deputy Chief Editor of the Moscow Patriarchate Publishing House (2009&ndash;2015), and as Secretary of the Church, State, and Society Commission of the Inter-Conciliar Board (2010&ndash;2013). He was also a senior lecturer at Saint Tikhon Orthodox Humanitarian University, Faculty of Theology.</p>
     <p>In December 2015, following a lecture at the Carnegie Moscow Center where he forecast that the war in Ukraine would be given religious justification, Chapnin was dismissed from all positions by Patriarch Kirill. Since then he has written and spoken internationally on the Moscow Patriarchate&rsquo;s role in Russian state power and the theological crisis this has produced. His essays and op-eds have appeared in <em>The Washington Post</em>, <em>First Things</em>, <em>Bloomberg Opinion</em>, <em>The Moscow Times</em>, <em>Public Orthodoxy</em>, Religion News Service, <em>Le Monde</em>, and <em>Więź</em>, and in the journals <em>Osteuropa</em> and <em>Religion &amp; Gesellschaft in Ost und West</em>; in Russian, in <em>Vedomosti</em>, <em>Novaya Gazeta</em>, <em>Forbes</em>, and <em>The Insider</em>. He has been interviewed or cited by <em>The New York Times</em>, <em>The Wall Street Journal</em>, NPR, and CBS. In 2022 he was appointed to the faculty of Fordham University. He is a member of the Association for Slavic, East European, and Eurasian Studies (ASEEES) and the European Academy of Religion (EuARe).</p>
     <p>Chapnin is also a photographer and curator of exhibitions on contemporary Christian art, presented in Europe, Russia, and the United States.</p>
-    <p class="bio-note">A one-line, short, and full biography, plus high-resolution photographs, are available on request. <a href="/#contact">Get in touch</a>.</p>
+    <p class="bio-note">Photographs are below. For a one-line biography, or for anything else, <a href="/#contact">get in touch</a>.</p>
+  </div>
+
+  <h2 class="press-h2" id="photos">Press photographs</h2>
+  <p class="ph-terms">Free to use for press and event promotion with the credit &ldquo;Photo: Alex Dani&rdquo;. For other uses, <a href="/#contact">write via the contact form</a>. Each photograph is available in colour and black &amp; white, as a web file and a full-size file for print.</p>
+  <div class="ph-grid">
+    <figure class="ph-card">
+      <img src="/images/press/chapnin-portrait-01-thumb.webp" alt="Sergei Chapnin in a dark jacket and bow tie against a dark background" width="427" height="640" loading="lazy">
+      <figcaption><span class="ph-cap">Formal portrait, vertical</span><span class="ph-credit">Photo: Alex Dani</span>
+        <div class="ph-row"><span class="ph-t">Colour</span><a href="/images/press/chapnin-portrait-01-color-web.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'01',tone:'color',size:'web'})">Web</a> <span class="ph-m">1067&times;1600 &middot; 97 KB</span> <span class="ph-sep">/</span> <a href="/images/press/chapnin-portrait-01-color-full.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'01',tone:'color',size:'full'})">Full size</a> <span class="ph-m">2667&times;4000 &middot; 1.2 MB</span></div>
+        <div class="ph-row"><span class="ph-t">Black &amp; white</span><a href="/images/press/chapnin-portrait-01-bw-web.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'01',tone:'bw',size:'web'})">Web</a> <span class="ph-m">1067&times;1600 &middot; 89 KB</span> <span class="ph-sep">/</span> <a href="/images/press/chapnin-portrait-01-bw-full.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'01',tone:'bw',size:'full'})">Full size</a> <span class="ph-m">2667&times;4000 &middot; 776 KB</span></div>
+      </figcaption>
+    </figure>
+    <figure class="ph-card">
+      <img src="/images/press/chapnin-portrait-02-thumb.webp" alt="Sergei Chapnin in a dark jacket and open-collar shirt against a stone wall" width="427" height="640" loading="lazy">
+      <figcaption><span class="ph-cap">Informal portrait, vertical</span><span class="ph-credit">Photo: Alex Dani</span>
+        <div class="ph-row"><span class="ph-t">Colour</span><a href="/images/press/chapnin-portrait-02-color-web.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'02',tone:'color',size:'web'})">Web</a> <span class="ph-m">1067&times;1600 &middot; 250 KB</span> <span class="ph-sep">/</span> <a href="/images/press/chapnin-portrait-02-color-full.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'02',tone:'color',size:'full'})">Full size</a> <span class="ph-m">2667&times;4000 &middot; 2.3 MB</span></div>
+        <div class="ph-row"><span class="ph-t">Black &amp; white</span><a href="/images/press/chapnin-portrait-02-bw-web.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'02',tone:'bw',size:'web'})">Web</a> <span class="ph-m">1067&times;1600 &middot; 237 KB</span> <span class="ph-sep">/</span> <a href="/images/press/chapnin-portrait-02-bw-full.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'02',tone:'bw',size:'full'})">Full size</a> <span class="ph-m">2667&times;4000 &middot; 2.0 MB</span></div>
+      </figcaption>
+    </figure>
+    <figure class="ph-card">
+      <img src="/images/press/chapnin-portrait-03-thumb.webp" alt="Sergei Chapnin standing in a doorway, his reflection beside him" width="640" height="427" loading="lazy">
+      <figcaption><span class="ph-cap">Horizontal, for wide layouts</span><span class="ph-credit">Photo: Alex Dani</span>
+        <div class="ph-row"><span class="ph-t">Colour</span><a href="/images/press/chapnin-portrait-03-color-web.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'03',tone:'color',size:'web'})">Web</a> <span class="ph-m">1600&times;1067 &middot; 138 KB</span> <span class="ph-sep">/</span> <a href="/images/press/chapnin-portrait-03-color-full.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'03',tone:'color',size:'full'})">Full size</a> <span class="ph-m">4000&times;2667 &middot; 1.6 MB</span></div>
+        <div class="ph-row"><span class="ph-t">Black &amp; white</span><a href="/images/press/chapnin-portrait-03-bw-web.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'03',tone:'bw',size:'web'})">Web</a> <span class="ph-m">1600&times;1067 &middot; 111 KB</span> <span class="ph-sep">/</span> <a href="/images/press/chapnin-portrait-03-bw-full.jpg" download onclick="if(window.gtag)gtag('event','press_photo_download',{photo:'03',tone:'bw',size:'full'})">Full size</a> <span class="ph-m">4000&times;2667 &middot; 971 KB</span></div>
+      </figcaption>
+    </figure>
   </div>
 
   <h2 class="press-h2">Areas of commentary</h2>
@@ -548,7 +654,7 @@
     <a href="/#contact" class="press-btn">Send a media inquiry &rarr;</a>
   </div>
 
-  <!-- shared:footer lang=en updated=2026-12-02 -->
+  <!-- shared:footer lang=en updated=2026-12-06 -->
 <style>
     .footer-content { display: block; }
     .footer-legal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.3rem; margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid #E6DDD2; font-size: 12.5px; color: #735E44; }
@@ -570,7 +676,7 @@
         <span class="footer-copyright">© 2026 Sergei Chapnin</span>
         <a href="/privacy/">Privacy</a>
         <a href="#" data-cookie-settings>Cookie settings</a>
-        <span class="footer-updated">Last updated: December 2, 2026</span>
+        <span class="footer-updated">Last updated: December 6, 2026</span>
       </div>
     </div>
   </div>
