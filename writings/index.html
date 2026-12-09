@@ -2065,7 +2065,7 @@
       <div class="writing-langs"><a class="pill orig" data-lang="en" href="https://russiapost.info/articles/orthodox_alaska" target="_blank">English</a></div>
     </div>
 
-    <div class="writing-item" data-type="essay" data-year="2025.0715" data-langs="de">
+    <div class="writing-item" data-type="essay" data-year="2025.0715" data-langs="de" data-keywords="Valaam Valaam monastery Валаам Валаамский монастырь Walaam Kloster">
       <div class="writing-date">July–August 2025</div>
       <span class="writing-tag">Church Life</span>
       <span class="writing-type-tag">Article</span>
@@ -3969,7 +3969,7 @@
     </div>
   </div>
 
-  <!-- shared:footer lang=en updated=2026-12-02 -->
+  <!-- shared:footer lang=en updated=2026-12-09 -->
 <style>
     .footer-content { display: block; }
     .footer-legal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.3rem; margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid #E6DDD2; font-size: 12.5px; color: #735E44; }
@@ -3991,7 +3991,7 @@
         <span class="footer-copyright">© 2026 Sergei Chapnin</span>
         <a href="/privacy/">Privacy</a>
         <a href="#" data-cookie-settings>Cookie settings</a>
-        <span class="footer-updated">Last updated: December 2, 2026</span>
+        <span class="footer-updated">Last updated: December 9, 2026</span>
       </div>
     </div>
   </div>
@@ -4014,6 +4014,7 @@
     items.forEach(function (el) {
       var t = el.querySelector('.writing-title'), hay = el.textContent;
       if (t) Array.prototype.forEach.call(t.attributes, function (a) { if (a.name.indexOf('data-title-') === 0) hay += ' ' + a.value; });
+      hay += ' ' + (el.getAttribute('data-keywords') || '');
       el._hay = norm(hay);
     });
     var currentFilter = 'all';
