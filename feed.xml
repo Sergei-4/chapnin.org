@@ -5,12 +5,22 @@
   <link>https://chapnin.org/</link>
   <atom:link href="https://chapnin.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New publications, talks, recordings and data updates by Sergei Chapnin on the Russian Orthodox Church, church and state, and religious persecution in Russia. Items appear in the language of the original.</description>
-  <lastBuildDate>Wed, 25 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
   <image>
     <url>https://chapnin.org/images/icon-512.png</url>
     <title>Sergei Chapnin — new writings, talks and recordings</title>
     <link>https://chapnin.org/</link>
   </image>
+  <item>
+    <title>The Patriarch’s Jubilee and the Faithful Outside the Frame</title>
+    <link>https://www.thepublicdiscourse.com/2026/12/102505/</link>
+    <guid isPermaLink="false">https://www.thepublicdiscourse.com/2026/12/102505/</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Essay</category>
+    <dc:creator>Sergei Chapnin</dc:creator>
+    <dc:language>en</dc:language>
+    <description><![CDATA[Essay · Public Discourse]]></description>
+  </item>
   <item>
     <title>An Ark without Christ</title>
     <link>https://orthodoxobserver.org/opinion-an-ark-without-christ/</link>
@@ -289,16 +299,6 @@
     <category>Side Event</category>
     <dc:creator>Sergei Chapnin</dc:creator>
     <description><![CDATA[Side Event by Sergei Chapnin — International Religious Freedom Summit. Washington, DC.]]></description>
-  </item>
-  <item>
-    <title>Заявление СВР о патриархе Варфоломее, Московский патриархат в Балтии и дело учеников митрополита Тихона</title>
-    <link>https://chapnin.org/ru/media/</link>
-    <guid isPermaLink="false">https://chapnin.org/ru/media/#oU_NmVJIBZg</guid>
-    <pubDate>Thu, 15 Jan 2026 12:00:00 +0000</pubDate>
-    <category>Video</category>
-    <dc:creator>Sergei Chapnin</dc:creator>
-    <dc:language>ru</dc:language>
-    <description><![CDATA[Видео · Евгений Киселев, YouTube<br><a href="https://www.youtube.com/watch?v=oU_NmVJIBZg">YouTube</a>]]></description>
   </item>
 </channel>
 </rss>
