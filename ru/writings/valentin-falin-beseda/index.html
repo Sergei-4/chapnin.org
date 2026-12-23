@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- shared:consent -->
+  <!-- Cookie consent: Google Analytics and the Substack form load only after "Accept". Source: _tools/partials/consent.html -->
+  <style>
+    #cc-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 720px; margin: 0 auto; z-index: 2147483000; background: #F5EFE7; color: #2C2C2C; border: 1px solid #D9CDBB; border-radius: 10px; box-shadow: 0 6px 28px rgba(44,44,44,0.2); padding: 16px 18px; font: 400 14px/1.55 'Lato', sans-serif; }
+    #cc-banner[hidden], #cc-banner [hidden] { display: none; }
+    #cc-banner p { margin: 0 0 12px; }
+    #cc-banner .cc-details { font-size: 13px; color: #3A3A3A; }
+    #cc-banner .cc-details a { color: #8B0000; }
+    .cc-link { background: none; border: 0; padding: 0; font: inherit; color: #8B0000; text-decoration: underline; cursor: pointer; }
+    .cc-actions { display: flex; gap: 10px; }
+    .cc-btn { flex: 1 1 0; min-height: 44px; padding: 0 18px; background: #8B0000; border: 2px solid #8B0000; border-radius: 6px; color: #fff; font: 700 14px 'Lato', sans-serif; cursor: pointer; }
+    .cc-btn:hover { background: #6E0000; border-color: #6E0000; }
+    .cc-btn:focus-visible, .cc-link:focus-visible { outline: 3px solid #2C2C2C; outline-offset: 2px; }
+    .cc-embed { font-size: 14px; line-height: 1.55; color: #3A3A3A; }
+    .cc-embed p { margin: 0 0 10px; }
+    .cc-embed .cc-btn { flex: none; min-height: 40px; }
+    .cc-embed a { margin-left: 14px; color: #8B0000; text-decoration: underline; }
+    @media (max-width: 480px) { #cc-banner { left: 10px; right: 10px; bottom: 10px; padding: 14px; } }
+  </style>
+  <script>
+    (function () {
+      var GA = 'G-D5K3GDSNQ0', KEY = 'chapnin_consent', DAYS = 180;
+      var TX = {
+        en: {
+          label: 'Cookies',
+          text: 'This site uses Google Analytics to see which pages are read, and a Substack form for newsletter signup. Both set cookies, and only if you accept.',
+          details: 'Google Analytics counts page views and clicks on key links, such as the book buttons. It sets the cookies _ga and _ga_D5K3GDSNQ0. The Substack form is loaded from Substack and may set its own cookies. If you decline, neither is loaded, and the form is replaced by a link to Substack. You can change your choice at any time on the <a href="/privacy/">Privacy</a> page, linked at the bottom of every page.',
+          more: 'Details', less: 'Hide details', no: 'Reject', yes: 'Accept',
+          embed: 'The signup form comes from Substack, which may set cookies.', show: 'Show the form', sub: 'Subscribe on Substack →'
+        },
+        ru: {
+          label: 'Cookie',
+          text: 'Сайт использует Google Analytics, чтобы понимать, какие страницы читают, и форму подписки Substack. Оба сервиса ставят cookie, но только если вы согласитесь.',
+          details: 'Google Analytics считает просмотры страниц и клики по ключевым ссылкам, например по кнопкам книги. Он ставит cookie _ga и _ga_D5K3GDSNQ0. Форма Substack загружается с серверов Substack и может ставить свои cookie. Если вы откажетесь, не загрузится ни то ни другое, а вместо формы появится ссылка на Substack. Выбор можно изменить в любой момент на странице <a href="/ru/privacy/">«Конфиденциальность»</a>, ссылка на неё есть внизу каждой страницы.',
+          more: 'Подробнее', less: 'Скрыть', no: 'Отклонить', yes: 'Принять',
+          embed: 'Форма подписки загружается с Substack, который может ставить cookie.', show: 'Показать форму', sub: 'Подписаться на Substack →'
+        },
+        uk: {
+          label: 'Cookie',
+          text: 'Цей сайт використовує Google Analytics, щоб розуміти, які сторінки читають, і форму підписки Substack. Обидва сервіси встановлюють cookie, але лише за вашої згоди.',
+          details: 'Google Analytics рахує перегляди сторінок і кліки за ключовими посиланнями, наприклад кнопками книжки. Він встановлює cookie _ga та _ga_D5K3GDSNQ0. Форма Substack завантажується з серверів Substack і може встановлювати власні cookie. Якщо ви відмовитеся, не завантажиться ні те, ні інше, а замість форми з’явиться посилання на Substack. Свій вибір можна змінити будь-коли на сторінці <a href="/uk/privacy/">«Конфіденційність»</a>, посилання на неї є внизу кожної сторінки.',
+          more: 'Докладніше', less: 'Сховати', no: 'Відхилити', yes: 'Прийняти',
+          embed: 'Форма підписки завантажується з Substack, який може встановлювати cookie.', show: 'Показати форму', sub: 'Підписатися на Substack →'
+        }
+      };
+      var t = TX[(document.documentElement.lang || 'en').slice(0, 2)] || TX.en;
+      var on = false, loaded = false, banner = null, opener = null;
+
+      window.dataLayer = window.dataLayer || [];
+      function dl() { dataLayer.push(arguments); }
+      // Pages call gtag('event', ...) from onclick handlers; until consent it does nothing.
+      window.gtag = function () { if (on) dl.apply(null, arguments); };
+      dl('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+
+      function read() {
+        try {
+          var v = JSON.parse(localStorage.getItem(KEY));
+          if (v && v.t && Date.now() - v.t < DAYS * 864e5) return v.a === true;
+        } catch (e) {}
+        return null;
+      }
+      function write(a) { try { localStorage.setItem(KEY, JSON.stringify({ a: a, t: Date.now() })); } catch (e) {} }
+
+      function wipe() {
+        var names = document.cookie.split(';').map(function (c) { return c.split('=')[0].replace(/^\s+/, ''); })
+          .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0; });
+        var h = location.hostname.split('.'), doms = [''];
+        for (var i = 0; i < h.length - 1; i++) doms.push('.' + h.slice(i).join('.'));
+        names.forEach(function (n) {
+          doms.forEach(function (d) {
+            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+          });
+        });
+      }
+
+      // ---- embedded Substack form ----
+      function holder(f) { return f.parentNode.querySelector('.cc-embed'); }
+      function loadEmbed(f) {
+        var p = holder(f); if (p) p.parentNode.removeChild(p);
+        f.style.display = '';
+        if (f.getAttribute('src') !== f.getAttribute('data-src')) f.setAttribute('src', f.getAttribute('data-src'));
+      }
+      function placeholder(f) {
+        if (holder(f)) return;
+        var d = document.createElement('div'); d.className = 'cc-embed';
+        var p = document.createElement('p'); p.textContent = t.embed;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'cc-btn'; b.textContent = t.show;
+        b.onclick = function () { loadEmbed(f); };   // one explicit click loads the form for this visit only
+        var a = document.createElement('a'); a.href = 'https://sobornost.substack.com/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t.sub;
+        d.appendChild(p); d.appendChild(b); d.appendChild(a);
+        f.style.display = 'none'; f.parentNode.insertBefore(d, f);
+      }
+      // Called by each page's scroll observer when the form comes into view.
+      window.ccEmbed = function (f) { if (on) loadEmbed(f); else placeholder(f); };
+      function embeds(allow) {
+        var fs = document.querySelectorAll('iframe[data-src]');
+        for (var i = 0; i < fs.length; i++) {
+          if (allow) { if (holder(fs[i])) loadEmbed(fs[i]); }
+          else if (fs[i].getAttribute('src')) { fs[i].setAttribute('src', 'about:blank'); placeholder(fs[i]); }
+        }
+      }
+
+      function apply(a) {
+        if (a) {
+          on = true; window['ga-disable-' + GA] = false;
+          dl('consent', 'update', { analytics_storage: 'granted' });
+          if (!loaded) {
+            loaded = true;
+            var s = document.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+            document.head.appendChild(s);
+            dl('js', new Date()); dl('config', GA);
+          }
+          embeds(true);
+        } else {
+          if (on) dl('consent', 'update', { analytics_storage: 'denied' });
+          on = false; window['ga-disable-' + GA] = true; wipe(); embeds(false);
+        }
+      }
+
+      // ---- banner ----
+      function build() {
+        banner = document.createElement('div');
+        banner.id = 'cc-banner'; banner.setAttribute('role', 'region'); banner.setAttribute('aria-label', t.label); banner.hidden = true;
+        banner.innerHTML =
+          '<p class="cc-text">' + t.text + ' <button type="button" class="cc-link" aria-expanded="false" aria-controls="cc-details">' + t.more + '</button></p>' +
+          '<p class="cc-details" id="cc-details" hidden>' + t.details + '</p>' +
+          '<div class="cc-actions"><button type="button" class="cc-btn" data-a="0">' + t.no + '</button><button type="button" class="cc-btn" data-a="1">' + t.yes + '</button></div>';
+        banner.addEventListener('click', function (e) {
+          var b = e.target.closest ? e.target.closest('button') : null;
+          if (!b) return;
+          if (b.hasAttribute('data-a')) {
+            var a = b.getAttribute('data-a') === '1';
+            write(a); apply(a); hide();
+          } else {
+            var d = banner.querySelector('.cc-details'), open = d.hidden;
+            d.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? t.less : t.more;
+          }
+        });
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+      function show(from) {
+        if (!banner) build();
+        opener = from || null; banner.hidden = false;
+        var first = banner.querySelector('.cc-btn'); if (from && first) first.focus();
+      }
+      function hide() { banner.hidden = true; if (opener) { opener.focus(); opener = null; } }
+
+      var saved = read();
+      apply(saved === true);                      // no stored choice counts as "no": old _ga cookies are cleared too
+      function ready() {
+        if (saved === null) show();
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest ? e.target.closest('[data-cookie-settings]') : null;
+          if (a) { e.preventDefault(); show(a); }
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+    })();
+  </script>
+<!-- /shared:consent -->
+<!-- shared:fonts -->
+  <!-- Self-hosted fonts (Playfair Display, Lato; SIL OFL, see /fonts/). Generated by _tools/build_fonts.py -->
+  <link rel="preload" href="/fonts/playfair-display-roman-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lato-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600 700; font-display: swap; src: url(/fonts/playfair-display-roman-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600 700; font-display: swap; src: url(/fonts/playfair-display-roman-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600 700; font-display: swap; src: url(/fonts/playfair-display-roman-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600 700; font-display: swap; src: url(/fonts/playfair-display-roman-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url(/fonts/playfair-display-italic-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url(/fonts/playfair-display-italic-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url(/fonts/playfair-display-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url(/fonts/playfair-display-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/lato-400-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/lato-400-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/lato-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/lato-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/lato-700-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+    @font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/lato-700-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/lato-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/lato-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+<!-- /shared:fonts -->
+  <meta name="robots" content="index, follow">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Sergei Chapnin">
+  <meta name="copyright" content="© 2026 Sergei Chapnin">
+  <link rel="canonical" href="https://chapnin.org/ru/writings/valentin-falin-beseda/">
+  <title>Валентин Фалин о 1000-летии Крещения Руси — Сергей Чапнин</title>
+  <meta name="description" content="Дипломат и партийный функционер Валентин Фалин о том, как в высших эшелонах власти готовилось празднование 1000-летия Крещения Руси в 1988 году.">
+  <meta name="keywords" content="Сергей Чапнин, Валентин Фалин, 1000-летие Крещения Руси, интервью">
+  <meta property="og:site_name" content="Sergei Chapnin">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Валентин Фалин: Можно отделить Церковь от государства, но нельзя отделить Церковь от народа">
+  <meta property="og:description" content="Дипломат и партийный функционер Валентин Фалин о том, как в высших эшелонах власти готовилось празднование 1000-летия Крещения Руси в 1988 году.">
+  <meta property="og:url" content="https://chapnin.org/ru/writings/valentin-falin-beseda/">
+  <meta property="og:image" content="https://chapnin.org/images/og/og-home.png">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png?v=2">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico?v=2">
+  <meta name="theme-color" content="#F5EFE7">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Валентин Фалин: Можно отделить Церковь от государства, но нельзя отделить Церковь от народа",
+  "inLanguage": "ru",
+  "url": "https://chapnin.org/ru/writings/valentin-falin-beseda/",
+  "mainEntityOfPage": "https://chapnin.org/ru/writings/valentin-falin-beseda/",
+  "datePublished": "2013-07",
+  "author": {
+    "@type": "Person",
+    "@id": "https://chapnin.org/#person",
+    "name": "Sergei Chapnin",
+    "url": "https://chapnin.org/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Журнал Московской Патриархии"
+  },
+  "isBasedOn": "https://e-vestnik.ru/interviews/valentin_falin_beseda_7152/"
+}
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #F5EFE7; color: #2C2C2C; font-family: 'Lato', sans-serif; font-size: 16px; line-height: 1.7; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 10% 0 14%; }
+    .navbar { padding: 1.25rem 0; border-bottom: 1px solid #D9CFC5; margin-bottom: 3rem; }
+    .nav-content { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #2C2C2C; text-decoration: none; }
+    .nav-logo:hover { color: #8B0000; }
+    .nav-links { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1rem; row-gap: 0.4rem; list-style: none; }
+    .nav-links a { font-size: 14px; color: #2C2C2C; text-decoration: none; font-weight: 500; transition: color 0.2s; text-transform: uppercase; letter-spacing: 0.3px; }
+    .nav-links a:hover, .nav-links a.active { color: #8B0000; }
+    .nav-break { flex-basis: 100%; height: 0; margin: 0; padding: 0; list-style: none; }
+    .nav-links a.nav-cta { color: #8B0000; font-weight: 700; }
+    .nav-logo { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .nav-mark { width: 30px; height: 30px; flex: none; border-radius: 8px; background: #8B0000; color: #F5EFE7; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+    .nav-chr { display: block; transform: translate(0, 1px); }
+
+    .article-wrap { max-width: 72ch; margin: 0 auto; }
+    .crumb { font-size: 13px; margin-bottom: 1.5rem; }
+    .crumb a { color: #735E44; text-decoration: none; }
+    .crumb a:hover { color: #8B0000; }
+    .kicker { font-family: 'Playfair Display', serif; font-style: italic; font-size: 17px; color: #8B0000; line-height: 1.4; margin-bottom: 0.8rem; }
+    .headline { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; line-height: 1.2; color: #2C2C2C; margin-bottom: 0.5rem; }
+    .subhead { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: #4A4A4A; line-height: 1.3; margin-bottom: 1.5rem; }
+    .meta { font-size: 13.5px; color: #735E44; border-top: 1px solid #E2D8C9; border-bottom: 1px solid #E2D8C9; padding: 0.8rem 0; margin-bottom: 2rem; }
+    .archival-note { background: #EDE4D6; border-left: 3px solid #8B0000; border-radius: 0 6px 6px 0; padding: 0.9rem 1.1rem; font-size: 13.5px; line-height: 1.55; color: #4A4A4A; margin-bottom: 2.5rem; }
+    .archival-note a { color: #8B0000; text-decoration: none; font-weight: 600; }
+    .archival-note a:hover { text-decoration: underline; }
+
+    .article-body p { margin-bottom: 1.15rem; }
+    .article-body p.q { font-weight: 700; color: #2C2C2C; margin-top: 1.6rem; }
+    .article-body .sub { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #8B0000; line-height: 1.3; margin: 2.4rem 0 1.1rem; }
+    .backlink { margin: 3rem 0 0; font-size: 14px; }
+    .backlink a { color: #8B0000; text-decoration: none; font-weight: 600; }
+    .backlink a:hover { text-decoration: underline; }
+
+    .footer-divider { border-top: 1px solid #D9CFC5; margin-top: 4rem; padding-top: 2rem; padding-bottom: 2rem; }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; }
+    .footer-copyright { font-size: 14px; color: #735E44; }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { font-size: 14px; color: #735E44; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #8B0000; }
+    @media (max-width: 800px) { .container { padding: 0 6% 0 8%; } .headline { font-size: 27px; }     @media (min-width: 801px) and (max-width: 1060px) {
+      .nav-links { column-gap: 0.8rem; }
+      .nav-links a { font-size: 12.5px; letter-spacing: 0.2px; }
+    }
+    .nav-links { column-gap: 1.2rem; } .nav-links a { font-size: 12px; } .footer-content { flex-direction: column; align-items: flex-start; } }
+    .article-body img{max-width:100%;height:auto;display:block;margin:1.5rem auto;border-radius:4px}
+  .article-body blockquote{border-left:3px solid #D4A574;margin:1.5rem 0;padding:.2rem 0 .2rem 1.1rem;color:#4A4A4A}
+  .article-body ul,.article-body ol{margin:0 0 1.15rem 1.4rem}
+  .article-body a{color:#8B0000}
+    .book-note { margin: 3rem 0 0; padding: 1rem 1.2rem; border-left: 3px solid #8B0000; background: #EDE4D6; font-size: 14px; line-height: 1.55; color: #3A3A3A; border-radius: 0 6px 6px 0; }
+    .book-note a { color: #8B0000; text-decoration: none; }
+    .book-note a:hover { text-decoration: underline; }
+    /* RECENT-CSS (generated by _tools/build_ru_writings.py) */
+    .recent-note { margin: 3rem 0 0; }
+    .recent-note h2 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #2C2C2C; border-left: 4px solid #8B0000; padding-left: 0.9rem; margin: 0 0 0.6rem; }
+    .recent-note ul { list-style: none; margin: 0; padding: 0; }
+    .recent-note li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px dotted #E2D8C9; font-size: 15px; line-height: 1.45; }
+    .recent-note .rd { font-size: 13px; color: #735E44; padding-top: 0.1rem; }
+    .recent-note a { color: #2C2C2C; text-decoration: none; font-weight: 600; }
+    .recent-note a:hover { color: #8B0000; }
+    .recent-note .rs { display: block; font-size: 13px; color: #735E44; font-weight: 400; margin-top: 0.1rem; }
+    .recent-note .rm { font-size: 14px; margin: 0.7rem 0 0; }
+    .recent-note .rm a { color: #8B0000; }
+    .recent-note + .book-note { margin-top: 2rem; }
+    @media (max-width: 600px) { .recent-note li { grid-template-columns: 1fr; gap: 0.1rem; } }
+    .book-note + .backlink { margin-top: 1.5rem; }
+  </style>
+<!-- shared:navcss -->
+<link rel="alternate" type="application/rss+xml" title="Sergei Chapnin — new writings, talks and recordings" href="https://chapnin.org/feed.xml">
+  <style>
+    /* one-line header: logo left, menu right (Sergei's choice, variant B, 17 Nov 2026) */
+    .navbar .nav-container { max-width: none; margin: 0; padding: 0 40px; }
+    .nav-content { gap: 2.5rem; }
+    .nav-links { flex: 1; flex-wrap: nowrap; justify-content: flex-end; column-gap: 1.6rem; row-gap: 0; }
+    .nav-links a { white-space: nowrap; }
+    .nav-logo { flex: none; white-space: nowrap; }
+    @media (max-width: 1280px) { .nav-content { gap: 1.8rem; } .nav-links { column-gap: 1.1rem; } }
+    @media (max-width: 1100px) { .navbar .nav-container { padding: 0 24px; } .nav-content { gap: 1.2rem; } .nav-links { column-gap: 0.75rem; } .nav-links a { font-size: 12px; letter-spacing: 0.2px; } }
+    .nav-break { display: none; }
+    /* mobile hamburger nav */
+    .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 0.4rem; margin-left: auto; flex: none; width: 40px; height: 36px; flex-direction: column; justify-content: center; gap: 5px; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: #2C2C2C; border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    /* RU/UK menus are shorter: one line down to 601px, hamburger only on phones */
+    @media (max-width: 900px) { .navbar-short .nav-container { padding: 0 20px; } .navbar-short .nav-content { gap: 1rem; } .navbar-short .nav-links { column-gap: 0.7rem; } }
+    @media (max-width: 900px) {
+      .navbar:not(.navbar-short) .nav-container { padding: 0 20px; }
+      .navbar:not(.navbar-short) .nav-content { flex-wrap: wrap; gap: 1.25rem; }
+      .navbar:not(.navbar-short) .nav-toggle { display: flex; }
+      .navbar:not(.navbar-short) .nav-links { display: none; flex-basis: 100%; width: 100%; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.15rem; margin-top: 0.9rem; }
+      .navbar:not(.navbar-short) .nav-links.open { display: flex; }
+      .navbar:not(.navbar-short) .nav-links li { width: 100%; list-style: none; }
+      .navbar:not(.navbar-short) .nav-links a { display: block; width: 100%; padding: 0.65rem 0.2rem; font-size: 14px; border-bottom: 1px solid #EFE7DB; }
+    }
+    @media (max-width: 600px) {
+      .navbar-short .nav-container { padding: 0 20px; }
+      .navbar-short .nav-content { flex-wrap: wrap; gap: 1.25rem; }
+      .navbar-short .nav-toggle { display: flex; }
+      .navbar-short .nav-links { display: none; flex-basis: 100%; width: 100%; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.15rem; margin-top: 0.9rem; }
+      .navbar-short .nav-links.open { display: flex; }
+      .navbar-short .nav-links li { width: 100%; list-style: none; }
+      .navbar-short .nav-links a { display: block; width: 100%; padding: 0.65rem 0.2rem; font-size: 14px; border-bottom: 1px solid #EFE7DB; }
+    }
+  </style>
+<!-- /shared:navcss -->
+<style>
+    /* footer layout: links left (Support first), copyright right */
+    .footer-copyright { text-align: right; }
+    .footer-links { flex-wrap: wrap; column-gap: 2rem; row-gap: 0.5rem; }
+    .footer-links a.footer-support { color: #8B0000; font-weight: 700; }
+    .footer-lang { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; color: #735E44; opacity: 0.75; margin-left: 0.2rem; vertical-align: 1px; }
+    @media (max-width: 800px) { .footer-copyright { text-align: left; } .footer-links { column-gap: 1.1rem; } }
+  </style>
+</head>
+<body>
+
+<!-- shared:nav lang=ru active=/ru/writings/ alt=/writings/ -->
+<div class="navbar navbar-short">
+  <div class="nav-container">
+    <div class="nav-content">
+      <a href="/ru/" class="nav-logo"><span class="nav-mark"><span class="nav-chr">Ч</span></span>Сергей Чапнин</a>
+      <button class="nav-toggle" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="/ru/bio/">Биография</a></li>
+        <li><a href="/ru/writings/" class="active">Публикации</a></li>
+        <li><a href="/ru/#books">Книги</a></li>
+        <li><a href="/ru/#contact">Написать</a></li>
+        <li><a href="/writings/" class="nav-cta nav-lang" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- /shared:nav -->
+
+<div class="container">
+  <div class="article-wrap">
+    <div class="crumb"><a href="/ru/writings/">← Тексты на русском</a></div>
+    <h1 class="headline">Валентин Фалин: Можно отделить Церковь от государства, но нельзя отделить Церковь от народа</h1>
+    <div class="meta">Журнал Московской Патриархии, № 7 · июль 2013 · беседовали Сергей Чапнин и Евгений Стрельчик</div>
+    <div class="archival-note">Первая публикация: «Журнал Московской Патриархии», 2013, № 7. Текст и вступление приводятся по повторной публикации на сайте <a href="https://e-vestnik.ru/interviews/valentin_falin_beseda_7152/" target="_blank" rel="noopener">«Журнала Московской Патриархии и Церковного вестника»</a> от 24 февраля 2018 г.</div>
+    <div class="article-body">
+
+<p><em>22 февраля на 92 году жизни скончался один из самых талантливых дипломатов 1970-х годов Валентин Михайлович Фалин. Валентин Михайлович был непосредственным участником подготовки празднования в 1988 году 1000-летия Крещения Руси, события, которое можно считать началом возрождения Русской Православной Церкви. О том, как это происходило в высших эшелонах коммунистической власти, о своей вере и жизни Валентин Михайлович несколько лет назад подробно рассказал в интервью Журналу Московской Патриархии. Предлагаем вашему вниманию этот материал, не потерявший исторической ценности и в наши дни.</em></p>
+<p><strong>— Валентин Михайлович, 1988 год, год празднования 1000-летия Крещения Руси, принято считать началом церковного возрождения. Давайте перенесемся мысленно на 25 лет назад и вспомним, как всё начиналось.</strong></p>
+<p>— В середине 1980-х годов я сделал глупость: вернулся в большую политику. Мне поручили возглавить агентство печати «Новости» (АПН). Согласившись принять эту должность, я оговорил одно условие — гарантию прямого доступа к генеральному секретарю по любым вопросам, которые сочту важными для доклада. Значение такой возможности я испробовал при Н.С. Хрущеве и особенно в правление Л.И. Брежнева, а также Ю.В. Андропова.</p>
+<p>В июне 1986 году М.С. Горбачев с участием других членов Политбюро проводил совещание с обществоведами, писателями, руководителями СМИ. Цель — выявить, что следует сделать, дабы идеи перестройки стали понятны интеллигенции? В своем выступлении я сформулировал два тезиса. Первый: сказать правду не только о личности Сталина, но и о сталинизме как системе. Не разделавшись с прошлым, мы не сделаем ни шагу вперед. Второй тезис: предстоит тысячелетие Крещения Руси. Следует отметить юбилей как национальный праздник, знаковый этап нашей истории, становления Руси как государства. Зал безмолвствует. Лишь главный редактор «Огонька» В.Коротич бросил реплику: «Правильно!»</p>
+<p>Призыв поднять предстоящую дату на национальный уровень не упал на благоприятную почву. Бездумно упускалась возможность нормализовать отношения государства с Церковью и верующими, то есть с половиной населения, если не больше. Конечно, можно отделить Церковь от государства, но нельзя решением правительства или парламента отделить Церковь от народа.</p>
+<p>Времени на подготовку к знаменательной дате в обрез. Настораживали сигналы, что для особо ретивых богоборцев юбилей — повод для закручивания антиклерикальных гаек. Созваниваюсь с председателем совета по делам религий К.М. Харчевым. Прошу его пригласить от моего имени в АПН митрополитов Питирима и Ювеналия, других авторитетных архипастырей. Приглашение принято. Мой служебный кабинет маловат, перебираемся в зал правления агентства.</p>
+<p>Сформулировал вопросы, касающиеся подготовки празднования тысячелетия Крещения Руси. Услышал от гостей горькое и грустное. Церковь аккуратно сформулировала просьбы, но почти повсюду нарывалась на отказ и шельмование. Пришли к взаимопониманию, что мои гости обсудят данную тему с Патриархом Пименом и изложат программу-оптимум и программу-минимум. Примерно через неделю митрополит Питирим принес мне записку опять-таки с более чем скромными пожеланиями.</p>
+<p>Пишу меморандум Горбачеву. Он начинался словами А.С. Пушкина из «Бориса Годунова»: «Когда-нибудь монах трудолюбивый найдет мой труд усердный...» Если угодно, этот меморандум был тестом для государственного руководства, проверкой серьезности начатых преобразований в стране. Конечно, рисковал, в чем, естественно, я отдавал себе отчет.</p>
+<p><strong>— Вы хотите сказать, что к тому моменту в высшем партийном руководстве не было намерения отметить это историческое событие?</strong></p>
+<p>— Действительно, особых причин для приподнятого настроения не имелось. Активизировались оппозиты, поджидавшие, когда моя строптивость потянет на параграфы «превышение компетенции» или «нарушение субординации». Кое-кто заподозрил меня в «богоискательстве» и докладывал об этом наверх. Заготовили проект постановления о снятии меня с должности председателя правления АПН.</p>
+<p>Забегая вперед, скажу, что немало крови попортил В.Щербицкий, возглавлявший в ту пору руководство Украины. Он не хотел отдавать в распоряжение Церкви Киево-Печерскую лавру. А как можно было отмечать тысячелетие крещения, не вернув в лоно православия колыбель российского христианства?</p>
+<p>Еще о моем меморандуме М.С. Горбачеву. Я предлагал пригласить на празднование гостей из-за рубежа. Полагал, что Церковь вправе получить в свое распоряжение Большой театр, а не концертный зал гостиницы «Россия», который ей навязывали. Предусматривалась трансляция торжеств по центральному телевидению на страну и за границу. Естественно, в повестку дня включалось возвращение верующим особо почитаемых храмов и монастырей, других реликвий. К примеру, архив и фолианты Троице-Сергиевой лавры свалили не разобранными в подвалы Ленинской библиотеки. Кому от этого прок?</p>
+<p><strong>— Получается, что вы написали не только о праздновании юбилея, а предложили широкую программу возрождения церковной жизни?</strong></p>
+<p>— Конечно, юбилей не позволительно уподобить фейерверку: просиял луч и дальше вновь тьма. В меморандуме излагался достаточно конкретный план возможных и целесообразных, на мой взгляд, действий, которые, не исчерпывая проблемы, тем не менее указывали направление, в котором следовало двигаться.</p>
+<p>М.С. Горбачев не извещал меня, разделяет он или нет доложенные ему мысли и оценки. По некоторым данным, однако, генсек запросил мнение своих коллег по Политбюро. С устным довеском: «Заслуживает внимания». Первым проголосовал «за» Александр Яковлев. Ему же было поручено взять подготовку к юбилею под контроль, оперативно устраняя недоразумения и трения, возникавшие чаще на периферии. АПН, используя широкую корреспондентскую сеть в регионах, отслеживало выполнение партийных указаний, вскрывая случаи его саботажа.</p>
+<p>Замечу, что Патриарх Пимен до самого дня торжеств сомневался, что задуманное сбудется и торжество получит должный размах. Вместе с тем Патриарх Пимен при всей осторожности находил нужным воспользоваться шансом для воссоздания согласия в обществе и рубцевания ранее нанесенных ран. Со своей стороны я просил владыку Питирима не поминать моего имени и тем более, не присваивать мне наград. Делу это могло лишь навредить.</p>
+<p><strong>— Валентин Михайлович, а как получилось, что вы высокопоставленный партийный функционер и вдруг стали зачинщиком церковного возрождения?</strong></p>
+<p>— У меня издавна сложились уважительные отношения с Церковью. В начале 1970-х годов, будучи послом в ФРГ, я озаботился возвращением Псково-Печерскому монастырю сокровищ, которые были похищены немцами во время войны. Один немецкий друг известил посольство (за что вскоре поплатился жизнью), что реликвии монастыря были припрятаны в музее Реклингхаузена. Поскольку ФРГ не признавала факт вхождения Эстонии в Советский Союз, боннский МИД принялся тянуть канитель. Обращаюсь к федеральному канцлеру Вилли Брандту. Он откликнулся на аргумент, и при мне позвонил министру иностранных дел В.Шеелю: «Не бюрократизируйте проблему, верните сокровища монастырю». Вернули всё, что ныне есть в Псково-Печерском монастыре из прежних ценностей, кроме золота и большей части серебра, которым завладели в порядке «сувениров» немцы и еще большей частью американцы.</p>
+<p><strong>— Организация выступления церковных хоров, православных выставок... Вы это делали по личной инициативе, или на то у вас были указания МИДа или ЦК?</strong></p>
+<p>— Когда мог, то делал, не спрашивая никого. Когда требовалось спрашивать, зачастую убеждался, что не всегда стоило спрашивать.</p>
+<p>По окончании боннской дипломатической миссии меня определили координировать в аппарате ЦК КПСС внешнеполитическую информацию. Мне представлялось, что оптимальная внутренняя политика была и остается наиболее эффективной внешней политикой. Отсюда мои непрошеные экскурсы в домашние дела.</p>
+<p>Характерный пример — 600-летие Куликовской битвы. Решаем с женой возложить на месте действий цветы в память о подвиге Дмитрия Донского и его дружины. Добрались на машине до Тулы. Спрашиваем постового милиционера, как проще доехать до Куликова поля. В ответ слышим: «А что это за поле такое?» Одолели-таки ухабы и объезды. Перед глазами картина, не вдохновляющая — слава Богу, щусевские аллегорические сооружения не обрушились, несмотря на отсутствие должного ухода. Интересуемся, а что там за нелепые постройки вдали. Оказалось, свинарники. Право, за державу обидно.</p>
+<p>Пишу записку М.А. Суслову, заодно докладываю, во что превращена церковь Рождества Богородицы и как обстояло дело с захоронениями Пересвета и Осляби. На могилах двух монахов-героев, сражением которых с татарскими батырами открывалась Куликовская битва, завод «Динамо» установил компрессоры. Скандал. Под напором Суслова кое-что было подправлено, хотя к юбилею прорехи залатать так и не поспели.</p>
+<p>С художником М.М. Успенским мы дружили лет тридцать. В свое время он уберег от поругания мощи Саввы Сторожевского. Попав под каток репрессий по чьему-то навету, Михаил Михайлович был сослан в сибирские дали, замененные по окончании войны запретом жить ближе 100 км от Москвы. Не удивительно, что Успенский опасался раскрыть секрет, что он прячет мощи святого. Дал ему слово, что ничто с ним и его близкими не свершится, и он поручил своему сыну передать мощи святого монастырю.</p>
+<p><strong>— Валентин Михайлович, и всё же откуда у вас, советского человека и высокопоставленного партийного работника, столь трепетное отношение к православию?</strong></p>
+<p>— С детства мне было присуще отторжение варварства по отношению к искусству. В конце 20-х — начале 30-х годов мама повезла меня и сестру в деревню подкормиться ягодами. Прогулка привела нас к особняку, принадлежавшему ранее какому-то сахарозаводчику. Входим в здание. Все зеркала в круглом зале разбиты. Какой-то мужик кувалдой разбивает мраморный фонтан. По воспоминанию матери, я спросил: «А что тут будет?» «Вроде детский дом». На что последовал еще один мой вопрос: «А что детям фонтан помешает?»</p>
+<p>Позже, в возрасте 11–12 лет меня заинтересовала архитектура Новоспасского монастыря. Просил отца вместе посетить этот ансамбль. «Нельзя». Это отцовское «нельзя» накладывалось на наблюдения, которые детское восприятие принимало в штыки. Вчерашние соученики куда-то исчезали или приходили на занятия в класс с потухшими глазами. Дом на Воронцовской улице, где мы тогда жили, — чуть ли не треть жильцов, некоторые с домочадцами от мала до велика, исчезли. Мои родители отходили ко сну, предварительно собрав сумку вещей как бы для дальней дороги. В 1936–1937 годах я помогал отцу сортировать его весьма обширную библиотеку. Собрания сочинений Троцкого, Бухарина и т.д. сваливались в корзину, сносились в котельную дома. Тогда же сгорел мой страх перед всем и вся.</p>
+<p><strong>— Давайте вернемся к концу 1980-х. Русской Православной Церкви одной из первых была возвращена Оптина пустынь. Что еще тогда удалось быстро вернуть?</strong></p>
+<p>— Удалось быстро вернуть в Александро-Невскую лавру мощи Александра Невского. Ключи от многих церквей и монастырей. Всё перечислять долго и сложно. Главное, было извлечено из небытия множество ценностей. Ведь не секрет, чтобы скрыть жульничество или нерадивость, поврежденные предметы культа и искусства зачастую «списывались», то есть уничтожались.</p>
+<p>Тем дороже мне празднование тысячелетия Крещения Руси, пригласившего каждого гражданина нашей страны почувствовать себя частью целого, свою сопричастность к прошлому, настоящему и будущему Отечества.</p>
+<p>В начале памятных торжеств меня пригласили занять кресло на сцене вблизи директорской ложи, отведенной Патриарху Пимену. Предстоятель Церкви пригласил подойти к нему, поблагодарил меня за труды и благословил. Прошедшие годы укрепили меня в осознании особой роли Церкви в смутную годину. Забота о единении народа — это и долг православия. Без такого единения Россия не сохранит себя в противоборстве с исконными противниками.</p>
+<p>Биографическая справка. Валентин Михайлович Фалин родился в Ленинграде в 1926 г. В 1930 г. семья переезжает в Москву. Окончив семь классов, поступил в 5-ю артиллерийскую спецшколу. В 1941 г. эвакуация. В 1942 г. по возвращении в столицу — токарь на заводе «Красный пролетарий». В 1950 г. окончил МГИМО и работал в системе МИД СССР. В 1964 г. — член коллегии министерства. Возглавлял британский и германский департаменты. В 1971–1978 гг. — посол СССР в ФРГ. Затем первый зам. заведующего отделом международной информации ЦК КПСС. В первой половине 1980-х гг. — политический обозреватель газеты «Известия». С 1986 г. — председатель правления АПН. В 1989–1991 гг. — заведующий международным отделом ЦК КПСС. Секретарь ЦК в 1990–1991 гг. Затем почти десять лет на преподавательской работе в Германии. В 2000 г. вернулся в Россию, где был приглашен на работу в Российскую академию госслужбы при президенте РФ. Доктор исторических наук, профессор. Последние годы — прихожанин храма Святителя Николая в Толмачах при Третьяковской галерее.</p>
+<p><em>Беседовали Сергей Чапнин и Евгений Стрельчик</em></p>
+
+    </div>
+    <!-- RECENT:START (generated by _tools/build_ru_writings.py) -->
+    <aside class="recent-note" aria-label="Новое"><h2>Новое</h2><ul>
+<li><span class="rd">19 октября 2026</span><span><a href="https://sobornost.substack.com/p/1a5" target="_blank" rel="noopener">Ночь в Кремле, когда родилась Московская патриархия. Ответ протоиерею Игорю Прекупу</a><span class="rs">Sobornost (Substack)</span></span></li>
+<li><span class="rd">9 октября 2026</span><span><a href="https://ru.themoscowtimes.com/2026/10/09/yubilei-patriarha-kirilla-kto-priedet-v-moskvu-a208235" target="_blank" rel="noopener">Юбилей патриарха Кирилла: кто приедет в Москву</a><span class="rs">The Moscow Times</span></span></li>
+<li><span class="rd">10 августа 2026</span><span><a href="https://sobornost.substack.com/p/in-russian" target="_blank" rel="noopener">«Ограда любви» с колючей проволокой. О страстном желании оправдать единство с РПЦ</a><span class="rs">Sobornost (Substack)</span></span></li>
+</ul></aside>
+    <!-- RECENT:END -->
+    <!-- BOOK-TEASER lang=ru loc=archive (generated by _tools/build_book_teaser.py) -->
+<style>
+.bk-wrap{container:bk/inline-size;margin:2.8rem 0 3rem}
+.bk-teaser{display:grid;grid-template-columns:96px 1fr auto;gap:1.3rem;align-items:center;background:#66662E;padding:1.1rem 1.4rem;border-radius:3px;margin:0;text-indent:0}
+.bk-teaser .bk-cover{display:block;line-height:0}
+.bk-teaser .bk-cover img{width:96px;height:auto;margin:-2.2rem 0;border:1px solid rgba(255,255,255,.55);border-radius:2px;box-shadow:0 12px 26px rgba(0,0,0,.45);transform:rotate(-6deg)}
+.bk-teaser p{margin:0;text-indent:0}
+.bk-teaser .bk-h{font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.4;color:#fff}
+.bk-teaser .bk-h b{font-weight:700}
+.bk-teaser .bk-h i{color:#F1ECDD}
+.bk-teaser .bk-m{font-size:12.5px;line-height:1.5;color:#E3DFC6;margin-top:.3rem}
+.bk-teaser .bk-m em{font-style:italic}
+.bk-teaser .bk-b{display:flex;flex-direction:column;gap:.45rem}
+.bk-teaser .bk-b a{display:block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:.5rem .9rem;text-decoration:none;text-align:center;white-space:nowrap;border:1px solid #F5EFE7}
+.bk-teaser .bk-b .bk-buy{background:#F5EFE7;color:#2C2C2C}
+.bk-teaser .bk-b .bk-about{color:#fff}
+.bk-teaser .bk-b a:hover{text-decoration:underline}
+@container bk (max-width:560px){.bk-teaser{grid-template-columns:84px 1fr;column-gap:1.1rem;row-gap:.9rem;padding:1.1rem 1.1rem 1.2rem;align-items:start}.bk-teaser .bk-cover{grid-column:1;grid-row:1}.bk-teaser .bk-cover img{width:84px;margin:-1.82rem 0 0}.bk-teaser .bk-txt{display:contents}.bk-teaser .bk-h{grid-column:2;grid-row:1;align-self:center}.bk-teaser .bk-m{grid-column:1/-1;margin-top:0}.bk-teaser .bk-b{grid-column:1/-1;flex-direction:row;flex-wrap:nowrap;gap:.5rem}.bk-teaser .bk-b a{flex:1 1 0;min-width:0;padding:.55rem .4rem;font-size:11px;letter-spacing:.4px}}
+</style>
+<div class="bk-wrap"><aside class="bk-teaser" aria-label="Religious Communities Under Pressure"><a class="bk-cover" href="/books/religious-communities-under-pressure/" onclick="if(window.gtag)gtag('event','book_link',{location:'teaser_archive'})"><img src="/images/book-cover-450.webp" alt="Religious Communities Under Pressure — обложка книги" width="96" height="139" loading="lazy"></a><div class="bk-txt"><p class="bk-h"><b>Они отказались благословлять войну.</b> <i>Эта книга — их истории и хроника того, что сделали с ними государство и Церковь.</i></p><p class="bk-m"><em>Religious Communities Under Pressure</em> · на английском языке · предисловие Роуэна Уильямса · ★ 4.8 на Amazon</p></div><div class="bk-b"><a class="bk-buy" href="https://www.amazon.com/dp/B0H5G277LW" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','buy_amazon',{location:'teaser_archive'})">Купить на Amazon</a><a class="bk-about" href="/books/religious-communities-under-pressure/" onclick="if(window.gtag)gtag('event','book_link',{location:'teaser_archive'})">О книге</a></div></aside></div>
+<!-- /BOOK-TEASER -->
+    <div class="backlink"><a href="/ru/writings/">← Все тексты на русском</a> · <a href="/writings/">Writings (English)</a></div>
+  </div>
+
+  <!-- shared:footer lang=ru updated=2026-12-23 -->
+<style>
+    .footer-content { display: block; }
+    .footer-legal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.3rem; margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid #E6DDD2; font-size: 12.5px; color: #735E44; }
+    .footer-legal .footer-copyright, .footer-legal a { font-size: 12.5px; color: #735E44; text-align: left; text-decoration: none; }
+    .footer-legal a:hover { color: #8B0000; text-decoration: underline; }
+    .footer-legal .footer-updated { margin-left: auto; opacity: 0.7; }
+    @media (max-width: 800px) { .footer-legal .footer-updated { margin-left: 0; flex-basis: 100%; } }
+  </style>
+<div class="footer-divider">
+    <div class="footer-content">
+      <ul class="footer-links">
+        <li><a href="/support/" class="footer-support" onclick="if(window.gtag)gtag('event','support_page',{location:'footer'})">Поддержать</a></li>
+        <li><a href="https://www.facebook.com/chapnin" target="_blank" hreflang="ru">Facebook <span class="footer-lang" aria-label="in Russian">RU</span></a></li>
+        <li><a href="https://sobornost.substack.com/" target="_blank" hreflang="en">Substack <span class="footer-lang" aria-label="in English">EN</span></a></li>
+        <li><a href="https://www.linkedin.com/in/vsadnik/" target="_blank">LinkedIn</a></li>
+        <li><a href="/feed.xml" type="application/rss+xml" title="RSS"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>RSS</a></li>
+      </ul>
+      <div class="footer-legal">
+        <span class="footer-copyright">© 2026 Сергей Чапнин</span>
+        <a href="/ru/privacy/">Конфиденциальность</a>
+        <a href="#" data-cookie-settings>Настройки cookie</a>
+        <span class="footer-updated">Обновлено: 23 декабря 2026</span>
+      </div>
+    </div>
+  </div>
+  <!-- /shared:footer -->
+</div>
+
+<!-- shared:navjs -->
+<script>
+  (function () {
+    var t = document.querySelector('.nav-toggle');
+    var l = document.querySelector('.nav-links');
+    if (!t || !l) return;
+    t.addEventListener('click', function () {
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+<!-- /shared:navjs -->
+</body>
+</html>
